@@ -1,0 +1,74 @@
+<!DOCTYPE html><html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 · 전월 키워드</title>
+<link href="https://cdn.jsdelivr.net/npm/pretendard@latest/dist/web/static/pretendard.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:transparent!important;}body{font-family:'Pretendard',-apple-system,sans-serif;-webkit-font-smoothing:antialiased;}
+:root{--red:#FF385C;--red-d:#D42B47;--red-l:#FFF0F3;--red-m:#FFD6DE;--bg:#fff;--bg2:#F6F7F9;--bg3:#EEEEF0;--t1:#1a1a1a;--t2:#4a4f59;--t3:#999;--border:#E5E7EC;--dark:#1C1C1E;}
+@media(prefers-color-scheme:dark){:root{--bg:#1C1C1E;--bg2:#2C2C2E;--bg3:#3A3A3C;--t1:#F2F2F7;--t2:#AEAEB2;--t3:#636366;--border:#38383A;--red-l:#2D0F18;--red-m:#4D1525;}}
+.sec-banner{display:flex;align-items:center;gap:10px;background:var(--dark);padding:14px 22px;border-radius:14px 14px 0 0;}
+.lbl{font-size:18px;font-weight:900;color:var(--red);}
+.div{width:1px;height:17px;background:rgba(255,255,255,.2);margin:0 2px;}
+.ttl{font-size:15px;font-weight:700;color:#fff;}
+.card{background:var(--bg2);border-radius:0 0 14px 14px;border:1px solid var(--border);border-top:none;padding:20px 20px 16px;}
+.sub-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.sub-title{font-size:14px;font-weight:700;color:var(--t1);}
+.date-bdg{font-size:12px;font-weight:600;background:var(--red-l);color:var(--red);padding:3px 10px;border-radius:7px;}
+.overlap-note{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--t3);margin-bottom:12px;}
+.odot{width:7px;height:7px;border-radius:50%;background:#ccc;flex-shrink:0;}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(17,auto);grid-auto-flow:column;gap:0;background:var(--bg);border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+.mc{background:var(--bg);padding:10px 12px;display:flex;align-items:center;gap:8px;transition:background .15s;border-right:1px solid var(--border);border-bottom:1px solid var(--border);}
+.mc:hover{background:var(--bg3);}
+.mc-r{font-size:14px;font-weight:700;color:var(--red);min-width:28px;background:var(--red-l);border:1px solid var(--red-m);border-radius:5px;padding:3px 6px;text-align:center;flex-shrink:0;}
+.mc-r.hi{background:var(--red);color:#fff;border-color:var(--red);}
+.mc-n{font-size:14px;font-weight:500;color:var(--t1);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.legend{display:flex;align-items:center;gap:6px;margin-bottom:10px;}
+.legend-swatch{width:12px;height:12px;border-radius:3px;background:var(--red);flex-shrink:0;}
+.legend-txt{font-size:13px;color:var(--t3);}
+.mc-b{font-size:9px;font-weight:700;background:var(--red);color:#fff;padding:1px 5px;border-radius:4px;flex-shrink:0;}
+.cta-row{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--border);gap:10px;}
+.cta-hint{font-size:13px;color:var(--t3);flex:1;}
+.cta-btn{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;background:var(--red);color:#fff;font-size:14px;font-weight:700;padding:9px 16px;border-radius:10px;text-decoration:none;transition:background .2s,transform .15s;white-space:nowrap;}
+.cta-btn:hover{background:var(--red-d);transform:translateY(-1px);}
+.play{width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:9px;}
+.caption{display:none;}
+@media(max-width:480px){.mg{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(25,auto);}.mc{padding:8px 8px;}.mc-r{font-size:13px;}.mc-n{font-size:13px;}.cta-row{flex-direction:column;align-items:flex-start;}.cta-btn{width:100%;justify-content:center;}}
+@keyframes dot-pulse{0%,100%{opacity:1}50%{opacity:0.15}}.dot{width:7px;height:7px;border-radius:50%;background:var(--red);flex-shrink:0;animation:dot-pulse 1.8s ease-in-out infinite;}@media(prefers-color-scheme:dark){.sec-banner{border:1px solid rgba(255,255,255,.1);border-bottom:none;background:#111;}.card{border-color:rgba(255,255,255,.08);}}</style>
+</head><body>
+<div class="sec-banner"><span class="dot"></span><span class="lbl">Keyword</span><span class="div"></span><span class="ttl">25년 6월 인기 키워드</span></div>
+<div class="card">
+  <div class="sub-hd">
+    <span class="sub-title">● 25년 6월 인기 키워드 순위</span>
+  </div>
+  <div class="legend"><span class="legend-swatch"></span><span class="legend-txt">2026년 6월 3주차와 겹치는 키워드</span></div>
+  <div class="mg" id="mg"></div>
+</div>
+
+<script>
+/* ★ DATA ZONE ★ */
+const M50=[
+  {r:'01',n:'반팔',o:true},{r:'02',n:'반바지',o:true},{r:'03',n:'나시',o:true},
+  {r:'04',n:'반팔티',o:true},{r:'05',n:'가방',o:true},{r:'06',n:'원피스',o:true},
+  {r:'07',n:'버뮤다',o:true},{r:'08',n:'셔츠',o:true},{r:'09',n:'버뮤다 팬츠',o:true},
+  {r:'10',n:'바지',o:true},{r:'11',n:'수영복',o:true},{r:'12',n:'가디건',o:true},
+  {r:'13',n:'여름바지',o:true},{r:'14',n:'블라우스',o:true},{r:'15',n:'여름 가디건',o:true},
+  {r:'16',n:'목걸이',o:true},{r:'17',n:'청바지',o:true},{r:'18',n:'치마',o:true},
+  {r:'19',n:'오프숄더',o:true},{r:'20',n:'반지',o:true},{r:'21',n:'폰케이스',o:true},
+  {r:'22',n:'아이폰 케이스',o:true},{r:'23',n:'여름',o:true},{r:'24',n:'잠옷',o:true},
+  {r:'25',n:'후드집업',o:true},{r:'26',n:'비키니',o:true},{r:'27',n:'키링',o:true},
+  {r:'28',n:'반팔셔츠',o:true},{r:'29',n:'청반바지',o:true},{r:'30',n:'팔찌',o:true},
+  {r:'31',n:'필통',o:true},{r:'32',n:'모자',o:true},{r:'33',n:'여름옷',o:true},
+  {r:'34',n:'티셔츠',o:true},{r:'35',n:'파우치',o:true},{r:'36',n:'여름 셔츠',o:true},
+  {r:'37',n:'샌들',o:true},{r:'38',n:'케이스',o:true},{r:'39',n:'기본티',o:true},
+  {r:'40',n:'에어팟케이스',o:true},{r:'41',n:'지갑',o:true},{r:'42',n:'양말',o:false},
+  {r:'43',n:'레인부츠',o:false},{r:'44',n:'지비츠',o:false},{r:'45',n:'하객룩',o:true},
+  {r:'46',n:'틴트',o:false},{r:'47',n:'벨트',o:false},{r:'48',n:'여름원피스',o:true},
+  {r:'49',n:'청치마',o:false},{r:'50',n:'캡나시',o:true},
+];
+const me=document.getElementById('mg');
+M50.forEach(d=>{
+  me.innerHTML+=`<div class="mc"><span class="mc-r${d.o?' hi':''}">${d.r}</span><span class="mc-n">${d.n}</span></div>`;
+});
+</script>
+</body></html>
